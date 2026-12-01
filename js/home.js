@@ -7,7 +7,10 @@ loadComponent('#footer', 'components/footer.html');
 
 // DOM Elements
 const productList = document.querySelector('#productList');
+const searchProduct = document.querySelector('#searchProduct');
 const status = document.querySelector('#status');
+let allProducts = [];
+let visibleProducts = [];
 
 // Create Data Items
 const createProductCard = (item) => {
@@ -40,12 +43,29 @@ const renderData = (list) => {
   });
 };
 
+//Simple search
+searchProduct.addEventListener('input', () => {
+  const inputValue = searchProduct.value.toLowerCase().trim();
+
+  visibleProducts = allProducts.filter((item) => {
+    return item.title.toLowerCase().includes(inputValue);
+  });
+  renderData(visibleProducts);
+  if (visibleProducts.length === 0) {
+    status.textContent = 'No products found';
+  } else {
+    status.textContent = '';
+  }
+});
+
 // Load Data
 const loadData = async () => {
   status.textContent = 'Loading...';
   try {
     const data = await getProducts(20);
-    renderData(data);
+    allProducts = data;
+    visibleProducts = allProducts;
+    renderData(allProducts);
     status.textContent = '';
   } catch (error) {
     status.textContent = 'Something went wrong. Please try again';

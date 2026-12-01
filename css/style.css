@@ -16,10 +16,13 @@
 }
 
 body {
+  min-height: 100dvh;
   background-color: var(--color-bg);
   color: var(--color-text);
   font-family: system-ui, sans-serif;
   line-height: 1.5;
+  display: flex;
+  flex-direction: column;
 }
 
 input,
@@ -63,8 +66,10 @@ a {
 /* Main home page*/
 .main {
   max-width: 1200px;
+  width: 100%;
   margin: 0 auto;
   padding: 32px;
+  flex: 1;
 }
 
 /* Products */
