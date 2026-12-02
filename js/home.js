@@ -1,4 +1,5 @@
 import { loadComponent } from './layout.js';
+import { getCartCount, addToCart } from './cart.js';
 import {
   getProducts,
   searchProducts,
@@ -7,8 +8,8 @@ import {
 } from './api.js';
 
 // Layout
-loadComponent('#header', 'components/header.html');
-loadComponent('#footer', 'components/footer.html');
+await loadComponent('#header', 'components/header.html');
+await loadComponent('#footer', 'components/footer.html');
 
 // DOM Elements
 const productList = document.querySelector('#productList');
@@ -18,6 +19,14 @@ const status = document.querySelector('#status');
 let allProducts = [];
 let currentProducts = [];
 let timerId;
+
+// Update cart counter
+const updateCartCounter = () => {
+  const cartCounter = document.querySelector('#cartCounter');
+  cartCounter.textContent = getCartCount();
+};
+
+updateCartCounter();
 
 // Create Category buttons
 const categoryItem = (item) => {
@@ -80,6 +89,12 @@ const createProductCard = (item) => {
   titleLink.textContent = title;
   priceEl.textContent = `${price} €`;
   addButton.textContent = 'Add to cart';
+
+  // Click add to cart
+  addButton.addEventListener('click', () => {
+    addToCart(item);
+    updateCartCounter();
+  });
   box.classList.add('product-card');
   box.appendChild(image);
   box.appendChild(titleLink);
