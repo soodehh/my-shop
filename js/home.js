@@ -1,5 +1,10 @@
 import { loadComponent } from './layout.js';
-import { getProducts } from './api.js';
+import {
+  getProducts,
+  searchProducts,
+  getCategories,
+  getProductsByCategory,
+} from './api.js';
 
 // Layout
 loadComponent('#header', 'components/header.html');
@@ -7,10 +12,59 @@ loadComponent('#footer', 'components/footer.html');
 
 // DOM Elements
 const productList = document.querySelector('#productList');
-const searchProduct = document.querySelector('#searchProduct');
+const searchInput = document.querySelector('#searchInput');
+const categoryButtons = document.querySelector('#categoryButtons');
 const status = document.querySelector('#status');
 let allProducts = [];
-let visibleProducts = [];
+let currentProducts = [];
+let timerId;
+
+// Create Category buttons
+const categoryItem = (item) => {
+  const { name, slug } = item;
+  const categoryButton = document.createElement('button');
+  categoryButton.textContent = name;
+  categoryButton.classList.add('category-button');
+
+  // Click on Category
+  categoryButton.addEventListener('click', async () => {
+    clearTimeout(timerId);
+    const allButtons = categoryButtons.querySelectorAll('.category-button');
+    allButtons.forEach((element) => {
+      element.classList.remove('active');
+    });
+    categoryButton.classList.add('active');
+    searchInput.value = '';
+    if (!slug) {
+      currentProducts = allProducts;
+      renderData(currentProducts);
+      status.textContent = '';
+      return;
+    }
+    try {
+      status.textContent = 'Loading...';
+      const data = await getProductsByCategory(slug);
+      currentProducts = data;
+      renderData(currentProducts);
+      status.textContent = '';
+    } catch (error) {
+      status.textContent = 'Something went wrong. Please try again';
+      console.log(error);
+    }
+  });
+  return categoryButton;
+};
+
+// Render Category Buttons
+const renderCategory = (list) => {
+  const allButton = categoryItem({ name: 'All' });
+  allButton.classList.add('active');
+  categoryButtons.appendChild(allButton);
+  list.forEach((element) => {
+    const button = categoryItem(element);
+    categoryButtons.appendChild(button);
+  });
+};
 
 // Create Data Items
 const createProductCard = (item) => {
@@ -43,19 +97,32 @@ const renderData = (list) => {
   });
 };
 
-//Simple search
-searchProduct.addEventListener('input', () => {
-  const inputValue = searchProduct.value.toLowerCase().trim();
+//Search
+searchInput.addEventListener('input', () => {
+  const query = searchInput.value.toLowerCase().trim();
+  clearTimeout(timerId);
+  timerId = setTimeout(async () => {
+    if (!query) {
+      renderData(currentProducts);
+      status.textContent = '';
+      return;
+    }
+    try {
+      status.textContent = 'Searching...';
+      const searchData = await searchProducts(query);
 
-  visibleProducts = allProducts.filter((item) => {
-    return item.title.toLowerCase().includes(inputValue);
-  });
-  renderData(visibleProducts);
-  if (visibleProducts.length === 0) {
-    status.textContent = 'No products found';
-  } else {
-    status.textContent = '';
-  }
+      if (searchData.length === 0) {
+        productList.textContent = '';
+        status.textContent = 'No Products found';
+        return;
+      }
+      renderData(searchData);
+      status.textContent = '';
+    } catch (error) {
+      status.textContent = 'Something went wrong. Please try again';
+      console.log(error);
+    }
+  }, 300);
 });
 
 // Load Data
@@ -64,8 +131,8 @@ const loadData = async () => {
   try {
     const data = await getProducts(20);
     allProducts = data;
-    visibleProducts = allProducts;
-    renderData(allProducts);
+    currentProducts = allProducts;
+    renderData(currentProducts);
     status.textContent = '';
   } catch (error) {
     status.textContent = 'Something went wrong. Please try again';
@@ -73,3 +140,14 @@ const loadData = async () => {
   }
 };
 loadData();
+
+// Load Categry
+const loadCategories = async () => {
+  try {
+    const categories = await getCategories();
+    renderCategory(categories);
+  } catch (error) {
+    console.log(error);
+  }
+};
+loadCategories();

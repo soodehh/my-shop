@@ -115,6 +115,9 @@ a {
 
 /* Filter */
 .filter {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
   margin-bottom: 24px;
 }
 
@@ -128,6 +131,44 @@ a {
     outline: none;
     border-color: var(--color-primary);
     box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.25);
+  }
+}
+
+/* Category Buttons */
+.category-buttons {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  padding-bottom: 16px;
+  /* margin-bottom: 16px; */
+}
+
+.category-button {
+  flex-shrink: 0;
+  white-space: nowrap;
+  padding: 6px 14px;
+  border-radius: 20px;
+  background-color: var(--color-card);
+  border: 1px solid var(--color-border);
+  color: var(--color-muted);
+  cursor: pointer;
+  transition:
+    background-color 0.2s,
+    color 0.2s,
+    border-color 0.2s;
+
+  &:hover {
+    border-color: var(--color-primary);
+    color: var(--color-primary);
+  }
+
+  &.active {
+    background-color: var(--color-primary);
+    color: var(--color-on-primary);
+    &:hover {
+      border-color: var(--color-border);
+      color: var(--color-on-primary);
+    }
   }
 }
 
