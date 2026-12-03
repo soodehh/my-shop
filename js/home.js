@@ -1,5 +1,5 @@
 import { loadComponent } from './layout.js';
-import { getCartCount, addToCart } from './cart.js';
+import { updateCartCounter, addToCart } from './cart.js';
 import {
   getProducts,
   searchProducts,
@@ -9,7 +9,7 @@ import {
 
 // Layout
 await loadComponent('#header', 'components/header.html');
-await loadComponent('#footer', 'components/footer.html');
+loadComponent('#footer', 'components/footer.html');
 
 // DOM Elements
 const productList = document.querySelector('#productList');
@@ -19,12 +19,6 @@ const status = document.querySelector('#status');
 let allProducts = [];
 let currentProducts = [];
 let timerId;
-
-// Update cart counter
-const updateCartCounter = () => {
-  const cartCounter = document.querySelector('#cartCounter');
-  cartCounter.textContent = getCartCount();
-};
 
 updateCartCounter();
 

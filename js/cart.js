@@ -1,10 +1,9 @@
 export const getCart = () => {
-  console.log('test');
   const saved = localStorage.getItem('cart');
   return JSON.parse(saved) || [];
 };
 
-export const saveCart = (cart) => {
+const saveCart = (cart) => {
   localStorage.setItem('cart', JSON.stringify(cart));
 };
 
@@ -27,4 +26,10 @@ export const getCartCount = () => {
     count = count + element.quantity;
   });
   return count;
+};
+
+//Update Cart counter
+export const updateCartCounter = () => {
+  const cartCounter = document.querySelector('#cartCounter');
+  cartCounter.textContent = getCartCount();
 };
