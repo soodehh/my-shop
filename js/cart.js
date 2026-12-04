@@ -33,3 +33,13 @@ export const updateCartCounter = () => {
   const cartCounter = document.querySelector('#cartCounter');
   cartCounter.textContent = getCartCount();
 };
+
+// Calculating product prices
+export const getCartTotal = () => {
+  const cart = getCart();
+  let total = 0;
+  cart.forEach((element) => {
+    total = total + element.price * element.quantity;
+  });
+  return total;
+};
