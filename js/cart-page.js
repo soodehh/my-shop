@@ -36,7 +36,7 @@ const createItem = (item) => {
   imageEl.alt = title;
   titleEl.textContent = title;
   priceEl.textContent = `${price} €`;
-  quantityEl.textContent = quantity;
+  quantityEl.textContent = `x ${quantity}`;
   subTotalEl.textContent = `${(quantity * price).toFixed(2)} €`;
   box.append(imageEl, titleEl, priceEl, quantityEl, subTotalEl);
   return box;
