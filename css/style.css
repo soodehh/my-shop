@@ -186,3 +186,47 @@ a {
   color: var(--color-muted);
   border-top: 1px solid var(--color-border);
 }
+
+/* Product page */
+.product-detail {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr));
+  gap: 24px;
+}
+
+.product-detail__image {
+  width: 100%;
+  aspect-ratio: 1;
+  object-fit: contain;
+}
+
+.product-detail__info {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  justify-content: center;
+}
+.product-detail__category {
+  color: var(--color-muted);
+  text-transform: capitalize;
+}
+.product-detail__brand {
+  color: var(--color-muted);
+}
+.product-detail__price {
+  font-size: 1.5rem;
+  font-weight: 700;
+}
+.product-detail__button {
+  background-color: var(--color-primary);
+  border: none;
+  padding: 8px 16px;
+  border-radius: 8px;
+  cursor: pointer;
+  color: var(--color-on-primary);
+  align-self: flex-start;
+
+  &:hover {
+    background-color: var(--color-primary-hover);
+  }
+}
