@@ -1,4 +1,5 @@
 import { loadComponent } from './layout.js';
+import { createEl } from './utils.js';
 import { updateCartCounter, addToCart } from './cart.js';
 import {
   getProducts,
@@ -72,28 +73,25 @@ const renderCategory = (list) => {
 // Create Data Items
 const createProductCard = (item) => {
   const { thumbnail, title, price, id } = item;
-  const box = document.createElement('div');
-  const image = document.createElement('img');
-  const titleLink = document.createElement('a');
-  const priceEl = document.createElement('p');
-  const addButton = document.createElement('button');
-  image.src = thumbnail;
-  image.alt = title;
-  titleLink.href = `product.html?id=${id}`;
-  titleLink.textContent = title;
+  const box = createEl('div', 'product-card');
+  const imageEl = createEl('img', 'product-card__image');
+  const titleEl = createEl('a', 'product-card__title');
+  const priceEl = createEl('p', 'product-card__price');
+  const buttonEl = createEl('button', 'product-card__button');
+  buttonEl.classList.add('button');
+  imageEl.src = thumbnail;
+  imageEl.alt = title;
+  titleEl.href = `product.html?id=${id}`;
+  titleEl.textContent = title;
   priceEl.textContent = `${price} €`;
-  addButton.textContent = 'Add to cart';
+  buttonEl.textContent = 'Add to cart';
 
   // Click add to cart
-  addButton.addEventListener('click', () => {
+  buttonEl.addEventListener('click', () => {
     addToCart(item);
     updateCartCounter();
   });
-  box.classList.add('product-card');
-  box.appendChild(image);
-  box.appendChild(titleLink);
-  box.appendChild(priceEl);
-  box.appendChild(addButton);
+  box.append(imageEl, titleEl, priceEl, buttonEl);
   return box;
 };
 

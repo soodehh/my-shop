@@ -1,4 +1,5 @@
 import { loadComponent } from './layout.js';
+import { createEl } from './utils.js';
 import { getProduct } from './api.js';
 import { addToCart, updateCartCounter } from './cart.js';
 
@@ -17,17 +18,6 @@ const productDetail = document.querySelector('#productDetail');
 // Cart Updat
 updateCartCounter();
 
-// Create Element
-/**
- * @param {string} tagName
- * @param {string} className
- */
-const createEl = (tagName, className) => {
-  const element = document.createElement(tagName);
-  element.classList.add(className);
-  return element;
-};
-
 // Create product Item
 const productItem = (item) => {
   const { title, brand, price, category, description, images } = item;
@@ -42,6 +32,7 @@ const productItem = (item) => {
   const priceEl = createEl('p', 'product-detail__price');
   const descriptionEl = createEl('p', 'product-detail__description');
   const buttonEl = createEl('button', 'product-detail__button');
+  buttonEl.classList.add('button');
 
   //   Add data to element
   img.src = images[0];

@@ -1,4 +1,5 @@
 import { loadComponent } from './layout.js';
+import { createEl } from './utils.js';
 import {
   updateCartCounter,
   getCart,
@@ -17,18 +18,6 @@ const cartTotal = document.querySelector('#cartTotal');
 const status = document.querySelector('#status');
 
 updateCartCounter();
-
-// Create element
-/**
- *
- * @param {string} tagName
- * @param {string} className
- */
-const createEl = (tagName, className) => {
-  const element = document.createElement(tagName);
-  element.classList.add(className);
-  return element;
-};
 
 // Refresh cart
 const refreshCart = () => {
