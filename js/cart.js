@@ -43,3 +43,30 @@ export const getCartTotal = () => {
   });
   return total;
 };
+
+// Increase quantity in cart-page
+export const increaseQuantity = (id) => {
+  const cart = getCart();
+  const item = cart.find((item) => item.id === id);
+  item.quantity = item.quantity + 1;
+  saveCart(cart);
+};
+
+// Remove items in cart-page
+export const removeFromCart = (id) => {
+  let cart = getCart();
+  cart = cart.filter((item) => item.id !== id);
+  saveCart(cart);
+};
+
+// Decrease quantity in cart-page
+export const decreaseQuantity = (id) => {
+  const cart = getCart();
+  const item = cart.find((item) => item.id === id);
+  if (item.quantity > 1) {
+    item.quantity = item.quantity - 1;
+    saveCart(cart);
+  } else {
+    removeFromCart(id);
+  }
+};
