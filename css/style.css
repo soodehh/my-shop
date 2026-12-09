@@ -82,6 +82,7 @@ a {
 }
 .nav {
   display: flex;
+  align-items: center;
   gap: 24px;
 
   a {
@@ -90,6 +91,36 @@ a {
       color: var(--color-primary);
     }
   }
+}
+.user-menu {
+  position: relative;
+}
+.user-menu__dropdown {
+  display: none;
+  position: absolute;
+  top: 100%;
+  right: 0;
+  border: 1px solid var(--color-border);
+  background-color: var(--color-card);
+  border-radius: 8px;
+  padding: 16px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+}
+.user-menu__dropdown--open {
+  display: block;
+}
+.user-menu__toggle,
+.user-menu__logout {
+  cursor: pointer;
+  border: none;
+  background-color: transparent;
+  color: var(--color-text);
+  &:hover {
+    color: var(--color-primary);
+  }
+}
+.user-menu__toggle::after {
+  content: ' ▾';
 }
 
 /* Main home page*/

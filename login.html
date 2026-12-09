@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="./css/style.css" />
+    <script type="module" src="./js/login.js"></script>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body>
+    <div class="header"></div>
+    <main class="main">
+      <form action="" class="login-form" id="loginForm">
+        <h1 class="login-form__title">Login</h1>
+        <div class="login-form__field">
+          <label for="username" class="login-form__label">Username</label>
+          <input type="text" class="login-form__input" id="username" />
+          <p class="login-form__error" id="usernameError"></p>
+        </div>
+        <div class="login-form__field">
+          <label for="password" class="login-form__label">Password</label>
+          <input type="password" class="login-form__input" id="password" />
+          <p class="login-form__error" id="passwordError"></p>
+        </div>
+        <button type="submit" class="button login-form__button">Login</button>
+        <p class="login-form__status" id="status"></p>
+        <p class="login-form__hint">Demo account: emilys / emilyspass</p>
+      </form>
+    </main>
+    <div class="footer"></div>
+  </body>
+</html>

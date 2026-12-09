@@ -1,4 +1,4 @@
-import { loadComponent } from './layout.js';
+import { loadComponent, renderUserMenu } from './layout.js';
 import { createEl } from './utils.js';
 import { updateCartCounter, addToCart } from './cart.js';
 import {
@@ -11,6 +11,7 @@ import {
 // Layout
 await loadComponent('#header', 'components/header.html');
 loadComponent('#footer', 'components/footer.html');
+renderUserMenu();
 
 // DOM Elements
 const productList = document.querySelector('#productList');
