@@ -1,11 +1,10 @@
-import { loadComponent } from './layout.js';
+import { loadLayout } from './layout.js';
 import { createEl } from './utils.js';
 import { getProduct } from './api.js';
 import { addToCart, updateCartCounter } from './cart.js';
 
 // Add layout
-await loadComponent('#header', 'components/header.html');
-loadComponent('#footer', 'components/footer.html');
+await loadLayout();
 
 // Take Id
 const params = new URLSearchParams(window.location.search);
@@ -14,9 +13,6 @@ const productId = Number(params.get('id'));
 // Dom Elements
 const status = document.querySelector('#status');
 const productDetail = document.querySelector('#productDetail');
-
-// Cart Updat
-updateCartCounter();
 
 // Create product Item
 const productItem = (item) => {

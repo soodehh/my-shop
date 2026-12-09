@@ -1,5 +1,6 @@
 import { getUser, removeUser } from './auth.js';
 import { createEl } from './utils.js';
+import { updateCartCounter } from './cart.js';
 
 // Layout Header and Footer
 export const loadComponent = async (selector, filePath) => {
@@ -47,4 +48,12 @@ export const renderUserMenu = () => {
     dropdownEl.appendChild(logoutEl);
     userMenu.append(buttonEl, dropdownEl);
   }
+};
+
+// Load layout
+export const loadLayout = async () => {
+  await loadComponent('#header', 'components/header.html');
+  loadComponent('#footer', 'components/footer.html');
+  renderUserMenu();
+  updateCartCounter();
 };

@@ -1,4 +1,4 @@
-import { loadComponent } from './layout.js';
+import { loadLayout } from './layout.js';
 import { createEl } from './utils.js';
 import {
   updateCartCounter,
@@ -9,15 +9,13 @@ import {
   removeFromCart,
 } from './cart.js';
 
-await loadComponent('#header', 'components/header.html');
-loadComponent('#footer', 'components/footer.html');
+// Add layout
+await loadLayout();
 
 // Get Dom element
 const cartList = document.querySelector('#cartList');
 const cartTotal = document.querySelector('#cartTotal');
 const status = document.querySelector('#status');
-
-updateCartCounter();
 
 // Refresh cart
 const refreshCart = () => {

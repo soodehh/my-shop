@@ -1,4 +1,4 @@
-import { loadComponent, renderUserMenu } from './layout.js';
+import { loadLayout } from './layout.js';
 import { createEl } from './utils.js';
 import { updateCartCounter, addToCart } from './cart.js';
 import {
@@ -8,10 +8,8 @@ import {
   getProductsByCategory,
 } from './api.js';
 
-// Layout
-await loadComponent('#header', 'components/header.html');
-loadComponent('#footer', 'components/footer.html');
-renderUserMenu();
+// Add layout
+await loadLayout();
 
 // DOM Elements
 const productList = document.querySelector('#productList');
@@ -21,8 +19,6 @@ const status = document.querySelector('#status');
 let allProducts = [];
 let currentProducts = [];
 let timerId;
-
-updateCartCounter();
 
 // Create Category buttons
 const categoryItem = (item) => {
