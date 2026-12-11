@@ -186,7 +186,8 @@ a {
   gap: 8px;
   overflow-x: auto;
   padding-bottom: 16px;
-  /* margin-bottom: 16px; */
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-border) transparent;
 }
 
 .category-button {
