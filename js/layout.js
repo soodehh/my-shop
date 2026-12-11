@@ -29,7 +29,8 @@ export const renderUserMenu = () => {
 
   if (!user) {
     const linkEl = createEl('a', 'user-menu__login');
-    linkEl.href = './login.html';
+    const currentPage = window.location.pathname + window.location.search;
+    linkEl.href = `./login.html?redirect=${encodeURIComponent(currentPage)}`;
     linkEl.textContent = 'Login';
     userMenu.appendChild(linkEl);
   } else {

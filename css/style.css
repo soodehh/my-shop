@@ -366,8 +366,12 @@ a {
   text-align: center;
   font-size: 0.875rem;
 }
-.login-form__error {
+.login-form__error,
+.login-form__status--error {
   color: var(--color-error);
+  font-size: 0.875rem;
+}
+.login-form__status {
   font-size: 0.875rem;
 }
 
