@@ -17,6 +17,7 @@ const productDetail = document.querySelector('#productDetail');
 // Create product Item
 const productItem = (item) => {
   const { title, brand, price, category, description, images } = item;
+  document.title = `${title} | My Shop`;
 
   //   Create Dom Element
   const media = createEl('div', 'product-detail__media');
